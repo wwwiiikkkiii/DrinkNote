@@ -8,40 +8,48 @@
 </head>
 <body>
     <div class="container">
-        <!-- 头部 -->
+        <!-- 头部统计 -->
         <header class="header">
             <h1>🧋 奶茶记录本</h1>
             <div class="stats-summary">
                 <div class="stat-item">
-                    <span class="stat-label">总杯数</span>
+                    <span class="stat-label">累计杯数</span>
                     <span class="stat-value" id="totalCups">0</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-label">总花费</span>
                     <span class="stat-value">¥<span id="totalAmount">0</span></span>
                 </div>
+                <div class="stat-item">
+                    <span class="stat-label">本月花费</span>
+                    <span class="stat-value">¥<span id="monthAmount">0</span></span>
+                </div>
             </div>
         </header>
 
-        <!-- 添加记录表单 -->
-        <section class="add-section">
-            <h2>今天喝了吗？</h2>
-            <form id="teaForm" class="tea-form">
-                <div class="form-group">
-                    <label for="hasDrunk">是否喝了奶茶</label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="hasDrunk" value="yes" checked>
-                            <span>喝了 😋</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="hasDrunk" value="no">
-                            <span>没喝 😔</span>
-                        </label>
-                    </div>
+        <!-- 日历视图 -->
+        <section class="calendar-section">
+            <div class="calendar-controls">
+                <button class="btn-nav" id="prevMonth">◀</button>
+                <span class="calendar-title" id="calendarTitle">2026年2月</span>
+                <button class="btn-nav" id="nextMonth">▶</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- 日历将通过JS动态生成 -->
+            </div>
+            
+            <!-- 日期详情和添加记录 -->
+            <div class="calendar-detail">
+                <div class="calendar-detail-title" id="detailDateTitle">2026年2月10日</div>
+                
+                <!-- 快捷按钮 -->
+                <div class="quick-actions">
+                    <button class="btn-quick" id="btnDrunk">喝了 😋</button>
+                    <button class="btn-quick" id="btnNotDrunk">没喝 😔</button>
                 </div>
-
-                <div id="detailsSection" class="details-section">
+                
+                <!-- 添加记录表单 -->
+                <form id="teaForm" class="tea-form" style="display: none;">
                     <div class="form-group">
                         <label for="brand">品牌</label>
                         <input type="text" id="brand" placeholder="例如：喜茶、奈雪、蜜雪冰城" list="brandList">
@@ -68,38 +76,28 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="date">日期</label>
-                        <input type="date" id="date">
-                    </div>
-
-                    <div class="form-group">
                         <label for="note">备注</label>
                         <textarea id="note" placeholder="口味、感受等..."></textarea>
                     </div>
-                </div>
 
-                <button type="submit" class="btn-submit">💾 保存记录</button>
-            </form>
+                    <button type="submit" class="btn-submit">💾 保存记录</button>
+                    <button type="button" class="btn-cancel" id="btnCancel">取消</button>
+                </form>
+                
+                <!-- 当天已有记录 -->
+                <div id="todayRecords" class="today-records">
+                    <!-- 通过JS动态生成 -->
+                </div>
+            </div>
         </section>
 
-        <!-- 记录列表 -->
+        <!-- 历史记录 -->
         <section class="records-section">
             <div class="section-header">
                 <h2>历史记录</h2>
-                <button class="btn-clear" id="clearAll">清空记录</button>
             </div>
             <div id="recordsList" class="records-list">
                 <!-- 记录将通过JS动态添加 -->
-            </div>
-        </section>
-
-        <!-- 统计图表 -->
-        <section class="chart-section">
-            <h2>本月统计</h2>
-            <div class="chart-container">
-                <div class="brand-stats" id="brandStats">
-                    <!-- 品牌统计将通过JS动态添加 -->
-                </div>
             </div>
         </section>
     </div>
