@@ -237,8 +237,10 @@ textarea {
     border-radius: 12px;
     padding: 15px;
     border-left: 4px solid #667eea;
-    position: relative;
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .record-item:hover {
@@ -255,7 +257,6 @@ textarea {
     display: flex;
     justify-content: space-between;
     align-items: start;
-    margin-bottom: 10px;
 }
 
 .record-brand {
@@ -273,7 +274,6 @@ textarea {
 .record-drink-name {
     font-size: 14px;
     color: #666;
-    margin-bottom: 8px;
 }
 
 .record-meta {
@@ -287,32 +287,27 @@ textarea {
 .record-note {
     font-size: 13px;
     color: #666;
-    margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid #e0e0e0;
 }
 
 .btn-delete {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+    align-self: flex-start;
     background: #ff6b6b;
     color: white;
     border: none;
     border-radius: 6px;
-    padding: 5px 10px;
+    padding: 6px 12px;
     font-size: 12px;
     cursor: pointer;
-    opacity: 0;
     transition: all 0.3s ease;
-}
-
-.record-item:hover .btn-delete {
-    opacity: 1;
+    margin-top: 5px;
 }
 
 .btn-delete:hover {
     background: #ff5252;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
 }
 
 .empty-state {
@@ -640,7 +635,9 @@ textarea {
     border-radius: 12px;
     padding: 15px;
     border-left: 4px solid #667eea;
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .today-record-item.no-drink {
@@ -652,7 +649,6 @@ textarea {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
 }
 
 .today-record-brand {
@@ -670,33 +666,32 @@ textarea {
 .today-record-drink {
     font-size: 14px;
     color: #666;
-    margin-bottom: 5px;
 }
 
 .today-record-note {
     font-size: 13px;
     color: #666;
-    margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid #e0e0e0;
 }
 
 .btn-delete-small {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+    align-self: flex-start;
     background: #ff6b6b;
     color: white;
     border: none;
     border-radius: 6px;
-    padding: 5px 10px;
+    padding: 6px 12px;
     font-size: 12px;
     cursor: pointer;
     transition: all 0.3s ease;
+    margin-top: 5px;
 }
 
 .btn-delete-small:hover {
     background: #ff5252;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(255, 107, 107, 0.3);
 }
 
 /* 响应式 */
